@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+
+    /* Primary Blue */
+    --primary: 210 100% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 210 100% 55%;
+    --primary-glow: 210 100% 65%;
+
+    /* Secondary - Light blue tint */
+    --secondary: 210 60% 96%;
+    --secondary-foreground: 0 0% 8%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 0 0% 40%;
+
+    /* Accent Red */
+    --accent: 0 85% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive Red */
+    --destructive: 0 85% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 45 93% 47%;
+    --warning-foreground: 0 0% 8%;
+    
+    --info: 210 100% 50%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 210 25% 88%;
+    --input: 210 25% 88%;
+    --ring: 210 100% 45%;
+
+    --radius: 0.75rem;
+
+    /* Brand gradient - Blue to Red accent */
+    --ocean-gradient: linear-gradient(135deg, hsl(210, 100%, 45%) 0%, hsl(210, 100%, 55%) 50%, hsl(0, 85%, 55%) 100%);
+    --card-shadow: 0 4px 20px -4px hsla(0, 0%, 0%, 0.1);
+    --card-shadow-hover: 0 12px 32px -8px hsla(0, 0%, 0%, 0.18);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Status colors */
+    --status-pending-bg: 45 100% 94%;
+    --status-pending-text: 45 80% 30%;
+    --status-delivery-bg: 210 80% 92%;
+    --status-delivery-text: 210 80% 30%;
+    --status-completed-bg: 142 60% 92%;
+    --status-completed-text: 142 60% 25%;
+    --status-cancelled-bg: 0 80% 94%;
+    --status-cancelled-text: 0 80% 35%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 25%;
+    --sidebar-primary: 0 0% 8%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 60% 96%;
+    --sidebar-accent-foreground: 0 0% 8%;
+    --sidebar-border: 210 25% 90%;
+    --sidebar-ring: 210 100% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .ocean-gradient {
+    background: var(--ocean-gradient);
+  }
+
+  .card-hover {
+    transition: var(--transition-smooth);
+    box-shadow: var(--card-shadow);
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--card-shadow-hover);
+  }
+
+  .status-badge {
+    @apply px-3 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5;
+  }
+
+  .status-pending {
+    background-color: hsl(var(--status-pending-bg));
+    color: hsl(var(--status-pending-text));
+  }
+
+  .status-delivery {
+    background-color: hsl(var(--status-delivery-bg));
+    color: hsl(var(--status-delivery-text));
+  }
+
+  .status-completed {
+    background-color: hsl(var(--status-completed-bg));
+    color: hsl(var(--status-completed-text));
+  }
+
+  .status-cancelled {
+    background-color: hsl(var(--status-cancelled-bg));
+    color: hsl(var(--status-cancelled-text));
+  }
+
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0; 
+      transform: translateY(20px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+
+  @keyframes scaleIn {
+    from { 
+      opacity: 0; 
+      transform: scale(0.95); 
+    }
+    to { 
+      opacity: 1; 
+      transform: scale(1); 
+    }
+  }
+}
